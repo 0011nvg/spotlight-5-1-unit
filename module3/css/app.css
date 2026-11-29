@@ -671,6 +671,8 @@ body.teacher .ex { box-shadow: 0 0 0 3px var(--gold), var(--shadow); }
 .lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .6rem; margin-top: .6rem; }
 .lcard { display: grid; gap: .35rem; text-align: left; padding: .8rem .9rem; border-radius: 14px; border: 2px solid var(--line); background: #fff; }
 .lcard:hover { border-color: var(--blue); }
+.lcard-snow { color: var(--ink); text-decoration: none; background: var(--sky); border-color: var(--blue); }
+.lcard-snow b { text-decoration: underline; text-underline-offset: .16em; }
 .lcard.cur { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255, 107, 44, .15); }
 .lcode { justify-self: start; font-family: var(--display); font-size: .8rem; background: var(--navy); color: #fff; border-radius: 8px; padding: .1rem .5rem; }
 .lcard small { color: var(--muted); }

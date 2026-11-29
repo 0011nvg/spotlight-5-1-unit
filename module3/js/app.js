@@ -7,9 +7,17 @@
   /* ---------- lessons registry ---------- */
   MEA.lessons = [];
   MEA.registerLesson = (def) => { MEA.lessons.push(def); };
-  // Planned lessons of Module 3 (shown on the map as "coming soon"; add a lesson file to open them)
+  const FIRST_SNOW = {
+    id: 'first-snow',
+    code: 'A1',
+    title: 'First Snow Flight',
+    href: '../first-snow.html?v=flight',
+    detail: 'Winter lesson · 45 min'
+  };
+  // Lessons and seasonal destinations shown on the Module 3 travel map.
   const ROUTE = [
     { id: 'have', code: 'HAVE', title: 'Who has what? · Grammar bridge' },
+    FIRST_SNOW,
     { id: '3a', code: '3A', title: 'At home' },
     { id: '3b', code: '3B', title: 'Move in!' },
     { id: '3c', code: '3C', title: 'My bedroom' },
@@ -166,7 +174,15 @@
       '<div class="pbar"><i style="width:' + st.pct + '%"></i></div><p class="muted small">' + st.done + ' of ' + st.total + ' exercises done</p></div>' +
       '<div class="pass-stub"><small>NEXT</small><b>' + esc(nx.ex.title) + '</b><small>' + esc(nx.st.title) + '</small><button type="button" class="btn-primary" id="continue">' + MEA.icon('right') + '<span>' + (started ? 'Continue Learning' : 'Start the adventure') + '</span></button></div></section>' +
       '<section class="card"><div class="row-card"><h3>' + MEA.icon('map') + ' Module 3 · My home, my castle</h3><a class="btn-ghost sm" href="#map">' + MEA.icon('map') + '<span>Travel map</span></a></div><div class="lgrid">' +
-      MEA.lessons.map((l) => { const s2 = lessonStats(l); const stp = S.data.stamps[l.id]; return '<button type="button" class="lcard' + (l === lesson ? ' cur' : '') + '" data-lesson="' + l.id + '"><span class="lcode">' + l.code + '</span><b>' + esc(l.title) + '</b><span class="pbar"><i style="width:' + s2.pct + '%"></i></span><small>' + (stp ? 'Landed · stamp ✓' : s2.done + ' / ' + s2.total + ' done') + '</small></button>'; }).join('') + '</div></section>' +
+      MEA.lessons.map((l) => {
+        const stats = lessonStats(l);
+        const stamped = S.data.stamps[l.id];
+        const card = '<button type="button" class="lcard' + (l === lesson ? ' cur' : '') + '" data-lesson="' + l.id + '"><span class="lcode">' + l.code + '</span><b>' + esc(l.title) + '</b>' +
+          '<span class="pbar"><i style="width:' + stats.pct + '%"></i></span><small>' + (stamped ? 'Landed · stamp ✓' : stats.done + ' / ' + stats.total + ' done') + '</small></button>';
+        return card + (l.id === 'have'
+          ? '<a class="lcard lcard-snow" href="' + esc(FIRST_SNOW.href) + '"><span class="lcode">' + esc(FIRST_SNOW.code) + '</span><b>' + esc(FIRST_SNOW.title) + '</b><small>' + esc(FIRST_SNOW.detail) + '</small></a>'
+          : '');
+      }).join('') + '</div></section>' +
       '<section class="tiles4"><a class="tile-s" href="#profile"><small>Level ' + lv.n + '</small><b>' + lv.rank + '</b><span class="pbar"><i style="width:' + (100 * lv.into / lv.need) + '%"></i></span></a>' +
       '<a class="tile-s" href="#passport"><small>Passport stamps</small><b>' + stamps + ' / ' + Object.keys(STAMPS).length + '</b></a>' +
       '<a class="tile-s" href="#words"><small>Words to Practise</small><b>' + words + '</b></a>' +
@@ -185,13 +201,14 @@
     main().innerHTML = '<section class="page-head"><h1>Travel map</h1><p class="lead">Module 3 · My home, my castle. Every lesson opens a new destination.</p></section>' +
       '<section class="route-map">' + ROUTE.map((r, i) => {
         const lesson = lessonById(r.id); const st = lesson ? lessonStats(lesson) : null;
-        const state = !lesson ? 'soon' : S.data.stamps[r.id] ? 'landed' : lesson === curLesson() ? 'now' : 'open';
+        const state = r.href ? 'open' : !lesson ? 'soon' : S.data.stamps[r.id] ? 'landed' : lesson === curLesson() ? 'now' : 'open';
         return '<div class="rnode rnode-' + state + '" style="--i:' + i + '">' + (i ? '<span class="rline" aria-hidden="true"></span>' : '') +
           '<div class="rcard"><div class="rcode">' + r.code + '</div><div class="rbody"><b>' + esc(r.title) + '</b>' +
           (lesson ? '<div class="pbar"><i style="width:' + st.pct + '%"></i></div><small>' + (state === 'landed' ? 'Landed · stamp received' : (state === 'now' ? 'Now boarding · ' : 'Open · ') + st.done + '/' + st.total) + '</small>' +
             '<div class="rsub">' + lesson.stages.map((s) => { const xs = s.exercises.map((e) => lesson.id + '/' + e.id); const d = xs.filter(doneK).length; return '<span class="' + (d === xs.length ? 'on' : d ? 'half' : '') + '" title="' + esc(s.title) + '">' + esc(s.title) + '</span>'; }).join('') + '</div>' +
             '<button type="button" class="btn-primary sm" data-open="' + r.id + '">' + MEA.icon('plane') + '<span>Fly here</span></button>'
-            : '<small>' + MEA.icon('lock') + ' Coming soon</small>') + '</div>' +
+            : r.href ? '<small>' + esc(r.detail) + '</small><a class="btn-primary sm" href="' + esc(r.href) + '" aria-label="Open ' + esc(r.title) + '">' + MEA.icon('plane') + '<span>Open lesson</span></a>'
+              : '<small>' + MEA.icon('lock') + ' Coming soon</small>') + '</div>' +
           (state === 'landed' ? '<div class="rstamp">' + stampSvg(r.id, S.data.stamps[r.id]) + '</div>' : '') +
           (state === 'now' ? '<div class="rplane">' + MEA.icon('plane') + '</div>' : '') + '</div></div>';
       }).join('') + '</section>';
