@@ -3,7 +3,7 @@
  'use strict';
  const KEY='spotlight5.learning-mode.v1';
  let mode='student';try{mode=localStorage.getItem(KEY)==='teacher'?'teacher':'student';}catch{}
- const root=new URL('../',document.currentScript.src),parked=new Map();
+ const home=new URL('../module3/',document.currentScript.src),parked=new Map();
  document.documentElement.dataset.learningMode=mode;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const api=window.SpotlightMode={isTeacher:()=>mode==='teacher',get:()=>mode,
@@ -17,7 +17,7 @@
      filter(document);},filter:()=>filter(document)};
  function teacherNode(el){
    if(el.matches('[data-teacher-only],.tutorNote,.tutor-note,#coverage,#coverageToggle,#teacherDialog,#teacherOpen,.ex-goal,.script-text,.key'))return true;
-   if(el.matches('a[href]')&&/(?:TEACHER-GUIDE|MODULE2-COVERAGE|have-guide)/i.test(el.getAttribute('href')))return true;
+   if(el.matches('a[href]')&&/have-guide/i.test(el.getAttribute('href')))return true;
    if(el.tagName==='DETAILS')return /teacher|tutor (?:note|card|script)|для преподавателя|план преподавателю|комментарий учителя/i.test(el.querySelector('summary')?.textContent||'');
    if(el.matches('.tutorStrip>div,.speak-strip>div,#bridge>div'))return /УЧИТЕЛЬ СПРОСИТ|НЕОЖИДАННЫЙ ВОПРОС|Tutor Follow-up/i.test(el.querySelector('b')?.textContent||'');
    return false;
@@ -37,7 +37,7 @@
    filter(document);
  }
  function init(){
-   const bar=document.createElement('div');bar.className='s5-modebar';bar.innerHTML='<a class="s5-platform-name" href="'+root.href+'">Spotlight 5 <span>English Learning Platform</span></a><nav aria-label="Course modules" class="s5-course-nav">'+[['','01'],['module2.html','02'],['module3/','03']].map(([p,n])=>'<a href="'+new URL(p,root).href+'" aria-label="Module '+n+'">'+n+'</a>').join('')+'</nav><div class="s5-mode-switch" role="group" aria-label="Learning mode"><button type="button" data-learning-mode="student">Student</button><button type="button" data-learning-mode="teacher">Teacher</button></div><span id="s5-mode-status" role="status"></span>';
+   const bar=document.createElement('div');bar.className='s5-modebar';bar.innerHTML='<a class="s5-platform-name" href="'+home.href+'">Spotlight 5 <span>Module 3 · English Adventures</span></a><div class="s5-mode-switch" role="group" aria-label="Learning mode"><button type="button" data-learning-mode="student">Student</button><button type="button" data-learning-mode="teacher">Teacher</button></div><span id="s5-mode-status" role="status"></span>';
    document.body.prepend(bar);bar.querySelectorAll('[data-learning-mode]').forEach(b=>b.onclick=()=>api.set(b.dataset.learningMode));
    const size=()=>document.documentElement.style.setProperty('--s5-mode-height',bar.getBoundingClientRect().height+'px');if(window.ResizeObserver)new ResizeObserver(size).observe(bar);size();
    if(/\/have-guide\.html$/.test(location.pathname)){const info=document.createElement('p');info.className='s5-teacher-lock';info.textContent='Teacher guide · Выберите Teacher, чтобы открыть план занятия. Для упражнений вернитесь в Module 03.';bar.after(info);const visibility=()=>info.hidden=mode==='teacher';window.addEventListener('spotlight:modechange',visibility);visibility();}
