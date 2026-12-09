@@ -13,6 +13,31 @@
   <script src="assets/first-snow.js?v=flight" defer></script>
 <style>
 .snow-game-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.snow-game-top span{color:var(--blue);font-weight:750;font-size:.9rem}.snow-clue{padding:10px 0;font-weight:750}.snow-tiles{display:flex;flex-wrap:wrap;gap:7px;min-height:54px}.snow-tiles button{min-width:42px;min-height:48px;border:2px solid #8eafce;border-radius:9px;background:var(--ice);color:var(--ink);font-weight:800;font-size:1.35rem;cursor:grab;touch-action:manipulation}.snow-tiles button[aria-pressed=true]{background:var(--yellow);border-color:#a66b00;transform:translateY(-3px)}.snow-tiles button:disabled{cursor:default;background:#dcf4e7}.snow-tiles button.snow-drag{opacity:.45}.snow-memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.snow-memory-grid button{min-height:76px;padding:7px;overflow-wrap:anywhere;border:1px solid #7899bd;border-radius:10px;background:#d9eafc;color:var(--ink);font-weight:700;cursor:pointer}.snow-memory-grid button[data-open=true]{background:#fff4d4}.snow-memory-grid button[data-matched=true]{background:#dcf4e7;border-color:#267344;cursor:default}.snow-keks{display:flex;align-items:center;gap:14px;margin-top:16px;background:var(--ice);padding:12px;border-radius:12px}.snow-keks img{object-fit:contain;flex:none}.snow-keks p{margin:0}.snow-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#101c30;color:#f6faff;border-radius:12px;padding:12px;margin:12px 0}.snow-board div{display:grid;gap:4px;padding:8px;border:1px solid #4d6987;border-radius:7px}.snow-board b{color:var(--yellow)}.snow-ticket-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.snow-ticket-grid label{font-weight:700}.snow-ticket-grid input{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid #7293b4;border-radius:8px;padding:8px;font:inherit}.snow-ticket-grid input[data-state=correct]{border:2px solid #267344;background:#dcf4e7}.snow-ticket-grid input[data-state=retry]{border:2px solid #a75317;background:#fff0de}.activity button:disabled{opacity:.65;cursor:default}@media(max-width:500px){.snow-memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.snow-memory-grid button{font-size:.92rem}.snow-ticket-grid{grid-template-columns:1fr}}
+
+/* First Snow vocabulary: native tap-to-reveal cards */
+#words .word-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+#words .word-groups>div{background:#edf4fa;padding:12px;border:1px solid var(--line);border-radius:16px}
+#words .word-groups h3{display:flex;align-items:center;gap:8px;margin:2px 2px 13px;font-size:1.13rem}
+#words .word-groups h3 small{margin-left:auto;background:#fff;color:var(--blue);font:700 .8rem/1.3 system-ui,sans-serif;padding:4px 8px;border-radius:20px}
+#words .word{border:1px solid #c3d7e8;border-radius:12px;background:white;overflow:hidden;transition:border-color .15s,background .15s}
+#words .word+.word{margin-top:7px}
+#words .word summary{list-style:none;display:flex;align-items:center;gap:10px;padding:8px;min-height:60px;cursor:pointer;line-height:1.25;color:var(--ink)}
+#words .word summary::-webkit-details-marker{display:none}
+#words .word summary:focus-visible{outline-offset:-3px}
+#words .word summary:hover{background:#f4f9ff}
+#words .snow-word-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:10px;background:#e6f0fc;font-size:1.55rem;line-height:1}
+#words .snow-word-label{flex:1;min-width:0;font-weight:750;overflow-wrap:anywhere}
+#words .snow-word-arrow{width:8px;height:8px;border-right:2px solid #52799e;border-bottom:2px solid #52799e;transform:rotate(45deg);margin:0 6px 4px 2px;flex:none;transition:transform .15s}
+#words .word[open]{border-color:#5e92c7;background:#f8fbff}
+#words .word[open] .snow-word-arrow{transform:rotate(225deg);margin-bottom:0}
+#words .word[open] .snow-word-icon{background:#d3e6fb}
+#words .word .snow-word-translation{margin:0;padding:10px 12px;border-top:1px dashed #c3d7e8;background:#e8f3ff;color:#174878;font-weight:650;font-size:.98rem;overflow-wrap:anywhere}
+#words .snow-word-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+#words .snow-word-meter{flex:1;min-width:150px;max-width:330px;display:grid;gap:5px;font-weight:700;font-size:.9rem;color:var(--muted)}
+#words .snow-word-meter progress{width:100%;height:8px;accent-color:var(--blue)}
+@media(max-width:730px){#words .word-groups{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#words .word,#words .snow-word-arrow{transition:none}}
+
 </style>
 </head>
 <body>
@@ -79,34 +104,35 @@
 
     <section class="stage" id="words" aria-labelledby="words-title">
       <div class="stage-heading"><h2 id="words-title" lang="en">Snow words</h2><span>7 мин</span></div>
-      <p>Открой перевод и произнеси слово или фразу. Выбери, чем займёшься в первый снег.</p>
+      <p>Нажми на карточку, чтобы увидеть перевод. Произнеси слово вслух. Нажми ещё раз — перевод спрячется.</p>
+      <div class="snow-word-toolbar"><div class="snow-word-meter"><span data-word-count role="status">0 из 18 слов открыто</span><progress data-word-progress value="0" max="18" aria-label="Изученные слова"></progress></div><button type="button" class="button secondary" data-word-hide>Скрыть переводы</button></div>
       <div class="word-groups">
         <div>
-          <h3 lang="en">Weather</h3>
-          <details class="word"><summary lang="en">snow</summary><p>снег</p></details>
-          <details class="word"><summary lang="en">first snow</summary><p>первый снег</p></details>
-          <details class="word"><summary lang="en">a snowflake</summary><p>снежинка</p></details>
-          <details class="word"><summary lang="en">It’s snowing.</summary><p>Идёт снег.</p></details>
-          <details class="word"><summary lang="en">snowy</summary><p>снежный. <span lang="en">It’s snowy here.</span> — Здесь снежно.</p></details>
-          <details class="word"><summary lang="en">icy</summary><p>покрытый льдом, скользкий</p></details>
-          <details class="word"><summary lang="en">It’s cold.</summary><p>Холодно.</p></details>
-          <details class="word"><summary lang="en">winter</summary><p>зима</p></details>
+          <h3 lang="en"><span aria-hidden="true">🌨️</span> Weather <small>8</small></h3>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">❄️</span><span class="snow-word-label">snow</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">снег</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🌨️</span><span class="snow-word-label">first snow</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">первый снег</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">❄️</span><span class="snow-word-label">a snowflake</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">снежинка</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🌨️</span><span class="snow-word-label">It’s snowing.</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">Идёт снег.</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">☃️</span><span class="snow-word-label">snowy</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">снежный. <span lang="en">It’s snowy here.</span> — Здесь снежно.</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🧊</span><span class="snow-word-label">icy</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">покрытый льдом, скользкий</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🥶</span><span class="snow-word-label">It’s cold.</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">Холодно.</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🌲</span><span class="snow-word-label">winter</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">зима</p></details>
         </div>
         <div>
-          <h3 lang="en">What to wear</h3>
-          <details class="word"><summary lang="en">boots</summary><p>ботинки, сапоги</p></details>
-          <details class="word"><summary lang="en">gloves</summary><p>перчатки</p></details>
-          <details class="word"><summary lang="en">a scarf</summary><p>шарф</p></details>
-          <details class="word"><summary lang="en">a winter jacket</summary><p>зимняя куртка</p></details>
+          <h3 lang="en"><span aria-hidden="true">🧤</span> What to wear <small>4</small></h3>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🥾</span><span class="snow-word-label">boots</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">ботинки, сапоги</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🧤</span><span class="snow-word-label">gloves</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">перчатки</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🧣</span><span class="snow-word-label">a scarf</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">шарф</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🧥</span><span class="snow-word-label">a winter jacket</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">зимняя куртка</p></details>
         </div>
         <div>
-          <h3 lang="en">What to do</h3>
-          <details class="word"><summary lang="en">build a snowman</summary><p>слепить снеговика</p></details>
-          <details class="word"><summary lang="en">make a snowball</summary><p>слепить снежок</p></details>
-          <details class="word"><summary lang="en">have a snowball fight</summary><p>играть в снежки</p></details>
-          <details class="word"><summary lang="en">go sledding</summary><p>кататься на санках</p></details>
-          <details class="word"><summary lang="en">go ice skating</summary><p>кататься на коньках</p></details>
-          <details class="word"><summary lang="en">go skiing</summary><p>кататься на лыжах</p></details>
+          <h3 lang="en"><span aria-hidden="true">🛷</span> What to do <small>6</small></h3>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">⛄</span><span class="snow-word-label">build a snowman</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">слепить снеговика</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">⚪</span><span class="snow-word-label">make a snowball</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">слепить снежок</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">💨</span><span class="snow-word-label">have a snowball fight</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">играть в снежки</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🛷</span><span class="snow-word-label">go sledding</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">кататься на санках</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">⛸️</span><span class="snow-word-label">go ice skating</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">кататься на коньках</p></details>
+          <details class="word"><summary lang="en"><span class="snow-word-icon" aria-hidden="true">🎿</span><span class="snow-word-label">go skiing</span><span class="snow-word-arrow" aria-hidden="true"></span></summary><p class="snow-word-translation" lang="ru">кататься на лыжах</p></details>
         </div>
       </div>
       <p class="speak-line" lang="en">On the first snow day, I want to …</p>
@@ -307,6 +333,19 @@ $('[data-order-undo]',order).addEventListener('click',()=>{chosen.pop();orderRen
 const ticket=$('#snow-ticket'),inputs=[...ticket.querySelectorAll('input')];const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/^(a|an|the)\s+/,'');
 $('[data-ticket-check]',ticket).addEventListener('click',()=>{let n=0;for(const x of inputs){const ok=norm(x.value)===x.dataset.answer;x.dataset.state=ok?'correct':'retry';if(ok)n++;}feedback(ticket,n===inputs.length?'Boarding card complete!':'Верно: '+n+' из 3. Найди недостающие данные в истории.',n===inputs.length?'correct':'retry');});
 for(const x of inputs)x.addEventListener('input',()=>{delete x.dataset.state;feedback(ticket,'');});$('[data-ticket-reset]',ticket).addEventListener('click',()=>{for(const x of inputs){x.value='';delete x.dataset.state;}feedback(ticket,'');});
+})();
+</script>
+<script>
+(() => {
+  const block=document.getElementById('words');
+  const cards=[...block.querySelectorAll('details.word')];
+  const seen=new Set();
+  const count=block.querySelector('[data-word-count]');
+  const progress=block.querySelector('[data-word-progress]');
+  const update=()=>{count.textContent=seen.size===cards.length?'Все 18 слов открыты!':seen.size+' из '+cards.length+' слов открыто';progress.value=seen.size;};
+  for(const card of cards)card.addEventListener('toggle',()=>{if(card.open){seen.add(card);update();}});
+  block.querySelector('[data-word-hide]').addEventListener('click',()=>{for(const card of cards)card.open=false;});
+  update();
 })();
 </script>
 </body>
