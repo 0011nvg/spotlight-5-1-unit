@@ -4,13 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101c30">
-  <meta name="description" content="Первый снег, путешествия и зимняя викторина. Интерактивный урок английского A1 на 45 минут для Spotlight 5.">
+  <meta name="description" content="Первый снег, путешествия и зимняя викторина. Интерактивный урок английского A1 на 45–60 минут для Spotlight 5.">
   <title>First Snow Flight · Spotlight 5</title>
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/platform-mode.css?v=module3">
   <link rel="stylesheet" href="assets/first-snow.css?v=flight">
   <script src="assets/platform-mode.js?v=module3" defer></script>
   <script src="assets/first-snow.js?v=flight" defer></script>
+<style>
+.snow-game-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.snow-game-top span{color:var(--blue);font-weight:750;font-size:.9rem}.snow-clue{padding:10px 0;font-weight:750}.snow-tiles{display:flex;flex-wrap:wrap;gap:7px;min-height:54px}.snow-tiles button{min-width:42px;min-height:48px;border:2px solid #8eafce;border-radius:9px;background:var(--ice);color:var(--ink);font-weight:800;font-size:1.35rem;cursor:grab;touch-action:manipulation}.snow-tiles button[aria-pressed=true]{background:var(--yellow);border-color:#a66b00;transform:translateY(-3px)}.snow-tiles button:disabled{cursor:default;background:#dcf4e7}.snow-tiles button.snow-drag{opacity:.45}.snow-memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.snow-memory-grid button{min-height:76px;padding:7px;overflow-wrap:anywhere;border:1px solid #7899bd;border-radius:10px;background:#d9eafc;color:var(--ink);font-weight:700;cursor:pointer}.snow-memory-grid button[data-open=true]{background:#fff4d4}.snow-memory-grid button[data-matched=true]{background:#dcf4e7;border-color:#267344;cursor:default}.snow-keks{display:flex;align-items:center;gap:14px;margin-top:16px;background:var(--ice);padding:12px;border-radius:12px}.snow-keks img{object-fit:contain;flex:none}.snow-keks p{margin:0}.snow-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#101c30;color:#f6faff;border-radius:12px;padding:12px;margin:12px 0}.snow-board div{display:grid;gap:4px;padding:8px;border:1px solid #4d6987;border-radius:7px}.snow-board b{color:var(--yellow)}.snow-ticket-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.snow-ticket-grid label{font-weight:700}.snow-ticket-grid input{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid #7293b4;border-radius:8px;padding:8px;font:inherit}.snow-ticket-grid input[data-state=correct]{border:2px solid #267344;background:#dcf4e7}.snow-ticket-grid input[data-state=retry]{border:2px solid #a75317;background:#fff0de}.activity button:disabled{opacity:.65;cursor:default}@media(max-width:500px){.snow-memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.snow-memory-grid button{font-size:.92rem}.snow-ticket-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#lesson">К заданиям</a>
@@ -18,7 +21,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <a class="back-link" href="module3/">← Spotlight 5</a>
-        <p class="meta">A1 · 45 минут</p>
+        <p class="meta">A1 · 45–60 минут</p>
         <h1 lang="en">First Snow <em>Flight</em></h1>
         <p class="hero-intro">За окном первый снег, а у тебя место у иллюминатора. Собери сумку, угадай, где в январе снега больше, и выбери, куда лететь.</p>
         <a class="button primary" href="#look">Начать урок</a>
@@ -39,18 +42,18 @@
     </nav>
 
     <details class="s5-teacher-notes" data-teacher-only>
-      <summary>План для преподавателя · 45 мин</summary>
+      <summary>План для преподавателя · 45–60 мин</summary>
       <div>
         <ol>
-          <li><b>Warm-up · 4 мин.</b> Прочитайте подписи к мему по ролям. Спросите <span lang="en">Is it snowing now? What do you do on the first snow day?</span> Примите короткий ответ и попросите повторить его целой фразой.</li>
-          <li><b>Words · 7 мин.</b> Отработайте произношение и значение. Для активной речи возьмите <span lang="en">It’s snowing, snowy, icy, boots, gloves, scarf, build a snowman, go sledding</span>. Остальные карточки открывайте по необходимости.</li>
-          <li><b>Games · 8 мин.</b> Сыграйте в обе игры. После чемодана попросите назвать три вещи: <span lang="en">I’ve got boots, gloves and a scarf.</span> После пар предложите выбрать два занятия для первого снега.</li>
-          <li><b>Story · 7 мин.</b> Прочитайте до вопроса про окно, остановитесь и попросите угадать концовку. Дочитайте, проверьте три ответа. Попросите ученика придумать своё имя для снеговика или новую подпись к мему.</li>
-          <li><b>Quiz · 8 мин.</b> Сначала ученик угадывает, затем читает факт. После первого вопроса сравните три числа и спросите <span lang="en">Which city has more snow, Sapporo or Tokyo?</span></li>
-          <li><b>Café · 6 мин.</b> Соберите рецепт, прочитайте его как ведущие кулинарного шоу. Затем сыграйте продавца и пассажира и поменяйтесь ролями.</li>
-          <li><b>Speak · 5 мин.</b> Ученик выбирает город и собирает свой маршрут. Попросите рассказать о поездке в 3–4 фразах и добавить одну фразу о реальном первом снеге за его окном.</li>
-        </ol>
-        <p><b>Ответы.</b> Чемодан — <span lang="en">boots, gloves, a scarf, a winter jacket</span>. История — <span lang="en">a tiny snowman, the airport, a cup of water</span>. Викторина — <span lang="en">Aomori, summer, Rovaniemi, Dubai</span>. Рецепт — <span lang="en">Warm the milk. Add cocoa and sugar. Stir. Add marshmallows.</span></p>
+<li><b>Warm-up · 4 мин.</b> Обсудите первый снег и мем.</li>
+<li><b>Words · 7 мин.</b> Произнесите слова; активная лексика: boots, gloves, a scarf, snowy, icy, build a snowman, go sledding.</li>
+<li><b>Games · 8–15 мин.</b> Чемодан, пары, слова в контексте, конструктор и Memory. Для 45 минут выберите 2–3 игры.</li>
+<li><b>Story · 10–15 мин.</b> Прочитайте первую часть, предположите финал, откройте концовку. Выполните вопросы и True/False; порядок событий и карточка рейса — дополнительная практика.</li>
+<li><b>Quiz · 5 мин.</b> Сравните города по учебному табло (не прогноз погоды).</li>
+<li><b>Café · 6 мин.</b> Соберите рецепт и разыграйте заказ.</li>
+<li><b>Speak · 5 мин.</b> Соберите маршрут и расскажите о нём в 4 фразах.</li>
+</ol>
+<p><b>Ключи.</b> Чемодан: boots, gloves, a scarf, a winter jacket. Context: gloves, icy, build, window seat, snowing, skiing. Story: Captain Snow; a scarf; Oslo; hot chocolate; a cup of water; because it is warm. True/False: F, T, F, T, T. Order: snow → snowman → airport → café → water. Ticket: Oslo, window seat, hot chocolate. Quiz: Oslo, summer, Dubai, Tokyo. Recipe: Warm the milk → Add cocoa and sugar → Stir → Add marshmallows.</p>
       </div>
     </details>
     <noscript><p>Включи JavaScript, чтобы игры проверяли ответы. Карточки, историю и задания для разговора можно открыть и без него.</p></noscript>
@@ -110,7 +113,7 @@
     </section>
 
     <section class="stage" id="play" aria-labelledby="play-title">
-      <div class="stage-heading"><h2 id="play-title" lang="en">Play with snow words</h2><span>8 мин</span></div>
+      <div class="stage-heading"><h2 id="play-title" lang="en">Play with snow words</h2><span>8–15 мин</span></div>
       <article class="activity" data-pack>
         <h3 lang="en">Pack for a snow day</h3>
         <p>Выбери четыре вещи, чтобы тепло одеться. Нажми ещё раз, чтобы убрать вещь из чемодана.</p>
@@ -155,95 +158,53 @@
         <p class="feedback" role="status"></p>
         <button class="button secondary" type="button" data-reset>Начать заново</button>
       </article>
+      <article class="activity"><div class="snow-game-top"><h3 lang="en">03 / Snow in context</h3><span>6 rounds</span></div><p>Выбери слово, которое подходит по смыслу. Не просто переводи — читай всю фразу!</p><div class="quiz" data-quiz lang="en"><fieldset data-hint="Что согревает руки?"><legend>My hands are cold. I need …</legend><div class="choices"><button type="button">boots</button><button type="button" data-correct>gloves</button><button type="button">a scarf</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Дорога покрыта льдом."><legend>The road is … . Walk carefully!</legend><div class="choices"><button type="button">snowing</button><button type="button">warm</button><button type="button" data-correct>icy</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Как сказать «слепить снеговика»?"><legend>Let’s … a snowman!</legend><div class="choices"><button type="button" data-correct>build</button><button type="button">go</button><button type="button">wear</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Место у окна."><legend>I want to look out of the plane. I need a …</legend><div class="choices"><button type="button">snowball</button><button type="button" data-correct>window seat</button><button type="button">winter jacket</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Сейчас идёт снег."><legend>Look! It’s … outside.</legend><div class="choices"><button type="button">winter</button><button type="button">snowflake</button><button type="button" data-correct>snowing</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Skis — лыжи."><legend>I have skis. Let’s go …</legend><div class="choices"><button type="button" data-correct>skiing</button><button type="button">sledding</button><button type="button">ice skating</button></div><p class="feedback" role="status"></p></fieldset><p class="quiz-result" lang="ru" role="status"></p></div></article>
+      <article class="activity" id="snow-spelling"><div class="snow-game-top"><h3 lang="en">04 / Snow Letter Lab</h3><span data-spell-count>1 / 6</span></div><p>Собери слово из перемешанных букв: перетаскивай буквы или нажми на две, чтобы поменять их местами.</p><div class="snow-clue" data-spell-clue></div><div class="snow-tiles" data-spell-tiles role="group" aria-label="Буквы слова"></div><div class="actions"><button type="button" class="button primary" data-spell-check>Проверить</button><button type="button" class="button secondary" data-spell-next disabled>Следующее →</button><button type="button" class="button secondary" data-spell-reset>Начать заново</button></div><p class="feedback" role="status"></p></article>
+      <article class="activity" id="snow-memory"><div class="snow-game-top"><h3 lang="en">05 / Snow Memory</h3><span data-memory-score>0 / 6</span></div><p>Открывай по две карточки и находи английское слово и его перевод. Запоминай, где они лежат!</p><div class="snow-memory-grid" data-memory-grid></div><p class="feedback" role="status"></p><button class="button secondary" type="button" data-memory-reset>Перемешать карточки</button></article>
+      <aside class="snow-keks"><img src="module3/img/keks.webp" alt="Кекс" width="72" height="72" loading="lazy"><p><b lang="en">Keks says:</b> <span lang="en">Try it in a real sentence.</span><br>Выбери три слова и скажи, что ты делаешь в первый снег.</p></aside>
     </section>
 
     <section class="stage" id="read" aria-labelledby="read-title">
-      <div class="stage-heading"><h2 id="read-title" lang="en">A window seat for a snowman</h2><span>7 мин</span></div>
+      <div class="stage-heading"><h2 id="read-title" lang="en">A window seat for a snowman</h2><span>10–15 мин</span></div>
       <p>Прочитай историю. Как думаешь, что случится со снеговиком в аэропорту?</p>
       <div class="story" lang="en">
-        <p>It’s still November. Dan looks out of the window. “It’s snowing!” He puts on his boots and gloves and runs outside. He builds a tiny snowman in a cup.</p>
-        <p>Then Dan and his big brother go to the airport. They have a flight to Helsinki. “Can I have a window seat for my snowman?” Dan asks. “His name is Captain Snow.”</p>
-        <details class="reveal">
-          <summary>Read the ending</summary>
-          <p>At the airport café, Dan looks into the cup. Where is Captain Snow? The cup is full of water. Dan’s brother laughs. “Well, your water can have a window seat!”</p>
-          <div class="text-meme">
-            <p><strong>My snowman at home:</strong> 🥶 I’m ready to fly.</p>
-            <p><strong>My snowman five minutes later:</strong> 💧 I’m a cup of water.</p>
-          </div>
-        </details>
+        <p>It’s Saturday morning in November. Dan looks out of his window. “It’s snowing!” he says. The garden is white. Dan puts on his winter jacket, boots, gloves and a blue scarf. He runs outside and builds a tiny snowman in a cup. He calls him Captain Snow.</p>
+        <p>Today Dan and his big brother are going to Oslo. They put their bags in the car and go to the airport. Dan takes his little snowman with him. At the airport, he looks at the planes. “Can I have a window seat for my snowman?” he asks. His brother smiles. “Let’s get a drink first.”</p>
+        <p>At the airport café, Dan orders hot chocolate. His brother has a cheese sandwich. It’s nice and warm inside. Dan puts Captain Snow on the table and looks at the planes again.</p>
+        <details class="reveal"><summary>Read the ending</summary><p>Five minutes later, Dan looks into his cup. “Oh no! Where’s Captain Snow?” The cup is full of water. His brother laughs. “Well, your water can have a window seat!” Dan laughs too. “I can build a new snowman in Oslo!”</p><div class="text-meme"><p><strong>My snowman at home:</strong> I’m ready to fly.</p><p><strong>My snowman at the airport:</strong> I’m a cup of water.</p></div></details>
       </div>
-      <p class="gloss"><span lang="en">tiny</span> — крошечный · <span lang="en">a cup</span> — стаканчик · <span lang="en">a flight</span> — рейс · <span lang="en">a window seat</span> — место у окна</p>
-      <p>Придумай своё имя для снеговика и прочитай вопросы вслух.</p>
-      <div class="quiz" data-quiz lang="en">
-        <fieldset data-hint="Посмотри, что Дэн делает у дома.">
-          <legend>What does Dan build?</legend>
-          <div class="choices"><button type="button">A big snowball</button><button type="button" data-correct>A tiny snowman</button><button type="button">A plane</button></div>
-          <p class="feedback" role="status"></p>
-        </fieldset>
-        <fieldset data-hint="Куда Дэн едет вместе с братом?">
-          <legend>Where do Dan and his brother go?</legend>
-          <div class="choices"><button type="button" data-correct>To the airport</button><button type="button">To school</button><button type="button">To the park</button></div>
-          <p class="feedback" role="status"></p>
-        </fieldset>
-        <fieldset data-hint="Открой концовку и прочитай, что теперь в стаканчике.">
-          <legend>What has Dan got at the end?</legend>
-          <div class="choices"><button type="button">A cup of hot chocolate</button><button type="button">A cup of snow</button><button type="button" data-correct>A cup of water</button></div>
-          <p class="feedback" role="status"></p>
-        </fieldset>
-        <p class="quiz-result" lang="ru" role="status"></p>
-      </div>
+      <p class="gloss"><span lang="en">tiny</span> — крошечный · <span lang="en">a cup</span> — стаканчик · <span lang="en">a window seat</span> — место у окна · <span lang="en">full of</span> — полон чего-либо · <span lang="en">inside</span> — внутри</p>
+      <article class="activity"><h3 lang="en">01 / Check the story</h3><p>Выбери правильный ответ.</p><div class="quiz" data-quiz lang="en"><fieldset data-hint="Посмотри первый абзац."><legend>What is the snowman’s name?</legend><div class="choices"><button type="button">Dan</button><button type="button" data-correct>Captain Snow</button><button type="button">Captain Ice</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Найди название цвета."><legend>What is blue?</legend><div class="choices"><button type="button" data-correct>Dan’s scarf</button><button type="button">Dan’s boots</button><button type="button">Dan’s jacket</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Посмотри второй абзац."><legend>Where are the brothers going?</legend><div class="choices"><button type="button">Tokyo</button><button type="button">London</button><button type="button" data-correct>Oslo</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Посмотри третий абзац."><legend>What does Dan order?</legend><div class="choices"><button type="button">A sandwich</button><button type="button" data-correct>Hot chocolate</button><button type="button">Tea</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Открой концовку."><legend>What is in the cup at the end?</legend><div class="choices"><button type="button" data-correct>Water</button><button type="button">Snow</button><button type="button">Milk</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Melt — таять. Какая температура в кафе?"><legend>Why does the snowman melt?</legend><div class="choices"><button type="button">It’s snowing outside.</button><button type="button">It’s cold inside.</button><button type="button" data-correct>It’s warm inside.</button></div><p class="feedback" role="status"></p></fieldset><p class="quiz-result" lang="ru" role="status"></p></div></article>
+      <article class="activity"><h3 lang="en">02 / True or false?</h3><p>Верно или неверно? Если неверно — исправь предложение устно.</p><div class="quiz" data-quiz lang="en"><fieldset data-hint="В тексте ноябрь и снег."><legend>It is summer.</legend><div class="choices"><button type="button">True</button><button type="button" data-correct>False</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Посмотри первый абзац."><legend>Dan builds a snowman in a cup.</legend><div class="choices"><button type="button" data-correct>True</button><button type="button">False</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Он едет не один."><legend>Dan goes to the airport alone.</legend><div class="choices"><button type="button">True</button><button type="button" data-correct>False</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Посмотри сцену в кафе."><legend>Dan’s brother has a cheese sandwich.</legend><div class="choices"><button type="button" data-correct>True</button><button type="button">False</button></div><p class="feedback" role="status"></p></fieldset>
+<fieldset data-hint="Прочитай последнее предложение."><legend>Dan wants to build a new snowman in Oslo.</legend><div class="choices"><button type="button" data-correct>True</button><button type="button">False</button></div><p class="feedback" role="status"></p></fieldset><p class="quiz-result" lang="ru" role="status"></p></div></article>
+      <article class="activity" id="snow-order"><h3 lang="en">03 / Story timeline</h3><p>Расставь события по порядку. Нажимай на карточки; последний шаг можно отменить.</p><div class="take" data-order-options lang="en"></div><ol data-order-list lang="en" class="recipe-order"></ol><div class="actions"><button class="button primary" data-order-check type="button">Проверить</button><button class="button secondary" data-order-undo type="button">Убрать последний</button><button class="button secondary" data-order-reset type="button">Начать заново</button></div><p class="feedback" role="status"></p></article>
+      <article class="activity" id="snow-ticket"><h3 lang="en">04 / Complete Dan’s boarding card</h3><p>Восстанови информацию о поездке по тексту.</p><div class="snow-ticket-grid" lang="en"><label>Destination<input data-answer="oslo" autocomplete="off" placeholder="City"></label><label>Seat<input data-answer="window seat" autocomplete="off" placeholder="Type of seat"></label><label>Drink<input data-answer="hot chocolate" autocomplete="off" placeholder="Drink"></label></div><div class="actions"><button class="button primary" data-ticket-check type="button">Проверить</button><button class="button secondary" data-ticket-reset type="button">Очистить</button></div><p class="feedback" role="status"></p></article>
+      <p class="speak-line" lang="en"><b>Your turn:</b> What do you take on a winter trip? I take … and … . At the airport, I’d like … .</p>
     </section>
 
     <section class="stage world" id="quiz" aria-labelledby="quiz-title">
-      <div class="stage-heading"><h2 id="quiz-title" lang="en">Where’s the snow?</h2><span>8 мин</span></div>
-      <p>Ты выбираешь рейс на январь. Угадай, какая погода ждёт тебя в разных городах, и прочитай факт после каждого ответа.</p>
-      <div class="quiz" data-quiz lang="en">
-        <fieldset data-hint="Название города начинается на A.">
-          <legend>Which Japanese city gets the most snow in January?</legend>
-          <div class="choices"><button type="button">Tokyo</button><button type="button" data-correct>Aomori</button><button type="button">Sapporo</button></div>
-          <p class="feedback" role="status"></p>
-          <div class="fact" data-fact hidden>
-            <p><b>Aomori gets the most snow of these three cities.</b></p>
-            <table>
-              <caption lang="ru">Сколько снега в среднем выпадает за январь (1991–2020)</caption>
-              <thead><tr><th scope="col">City</th><th scope="col">Snowfall</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Aomori</th><td>195 cm</td></tr>
-                <tr><th scope="row">Sapporo</th><td>137 cm</td></tr>
-                <tr><th scope="row">Tokyo</th><td>4 cm</td></tr>
-              </tbody>
-            </table>
-            <p class="gloss" lang="ru">Это весь снег, выпавший за месяц, а не высота снега на земле.</p>
-          </div>
-        </fieldset>
-        <fieldset data-hint="Сидней находится к югу от экватора. Когда у нас зима, там другой сезон.">
-          <legend>You land in Sydney, Australia, in January. What season is it?</legend>
-          <div class="choices"><button type="button">Winter</button><button type="button">Autumn</button><button type="button" data-correct>Summer</button></div>
-          <p class="feedback" role="status"></p>
-          <p class="fact" data-fact hidden>It’s summer in Sydney in January.</p>
-        </fieldset>
-        <fieldset data-hint="Выбери город в Финляндии.">
-          <legend>You want a snowy January trip. Where can you go?</legend>
-          <div class="choices"><button type="button" data-correct>Rovaniemi, Finland</button><button type="button">Dubai, UAE</button><button type="button">Sydney, Australia</button></div>
-          <p class="feedback" role="status"></p>
-          <p class="fact" data-fact hidden>Rovaniemi is cold and snowy in January. You can go sledding there.</p>
-        </fieldset>
-        <fieldset data-hint="Этот город в ОАЭ.">
-          <legend>It can reach 24°C on a typical January day. Which city is it?</legend>
-          <div class="choices"><button type="button">Aomori</button><button type="button" data-correct>Dubai</button><button type="button">Rovaniemi</button></div>
-          <p class="feedback" role="status"></p>
-          <p class="fact" data-fact hidden>In Dubai, the average daytime high in January is about 24°C.</p>
-        </fieldset>
-        <p class="quiz-result" lang="ru" role="status"></p>
-      </div>
-      <details class="sources">
-        <summary>Откуда данные о погоде</summary>
-        <p>Использованы климатические данные и описания января.</p>
-        <ul>
-          <li>Японское метеорологическое агентство — <a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?block_no=47575&amp;prec_no=31&amp;view=a4">Аомори</a>, <a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?block_no=47412&amp;prec_no=14&amp;view=a4">Саппоро</a>, <a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?block_no=47662&amp;prec_no=44&amp;view=a4">Токио</a>.</li>
-          <li><a href="https://www.bom.gov.au/news-and-media/solstices-equinoxes-and-the-seasons">Бюро метеорологии Австралии</a>, <a href="https://www.visitrovaniemi.fi/seasons/rovaniemi-lapland-winter/">Visit Rovaniemi</a> и <a href="https://www.visitdubai.com/articles/dubai-in-january-weather-guide">Visit Dubai</a>.</li>
-        </ul>
-      </details>
+      <div class="stage-heading"><h2 id="quiz-title" lang="en">Where’s the snow?</h2><span>5 мин</span></div>
+      <p>Выбирай январский рейс по учебному табло. Значки и погода — условный сценарий для игры, не реальный прогноз.</p>
+      <div class="snow-board" lang="en"><div><b>OSL · Oslo</b><span>❄ Snowy · −5°C</span></div><div><b>TYO · Tokyo</b><span>☀ Sunny · +8°C</span></div><div><b>SYD · Sydney</b><span>☀ Hot · +26°C</span></div><div><b>DXB · Dubai</b><span>☀ Warm · +24°C</span></div></div>
+      <div class="quiz" data-quiz lang="en"><fieldset data-hint="Найди снежинку."><legend>Which city is snowy on the board?</legend><div class="choices"><button type="button">Tokyo</button><button type="button" data-correct>Oslo</button><button type="button">Dubai</button></div><p class="feedback" role="status"></p><p class="fact" data-fact hidden>Oslo is snowy on our travel board.</p></fieldset>
+<fieldset data-hint="Австралия находится в Южном полушарии."><legend>It’s January in Sydney, Australia. What season is it?</legend><div class="choices"><button type="button" data-correct>Summer</button><button type="button">Winter</button><button type="button">Autumn</button></div><p class="feedback" role="status"></p><p class="fact" data-fact hidden>January is a summer month in Australia.</p></fieldset>
+<fieldset data-hint="Посмотри число +24°C."><legend>Which city is warm and 24°C on the board?</legend><div class="choices"><button type="button">Oslo</button><button type="button">Tokyo</button><button type="button" data-correct>Dubai</button></div><p class="feedback" role="status"></p><p class="fact" data-fact hidden>You don’t need winter gloves for this trip!</p></fieldset>
+<fieldset data-hint="Найди +8°C."><legend>Which city is sunny and 8°C on the board?</legend><div class="choices"><button type="button">Dubai</button><button type="button" data-correct>Tokyo</button><button type="button">Sydney</button></div><p class="feedback" role="status"></p><p class="fact" data-fact hidden>Tokyo is sunny on our travel board.</p></fieldset><p class="quiz-result" lang="ru" role="status"></p></div>
+      <p class="speak-line" lang="en">Which city do you want to visit? I want to fly to … because …</p>
+      <details class="sources"><summary>О сезонах и погоде</summary><p>Табло вымышленное. Сезоны Австралии: <a href="https://www.bom.gov.au/news-and-media/solstices-equinoxes-and-the-seasons">Бюро метеорологии Австралии</a>.</p></details>
     </section>
 
     <section class="stage" id="cafe" aria-labelledby="cafe-title">
@@ -283,13 +244,13 @@
 
     <section class="stage speaking" id="speak" aria-labelledby="speak-title">
       <div class="stage-heading"><h2 id="speak-title" lang="en">Your January flight</h2><span>5 мин</span></div>
-      <p>Собери свой маршрут. Какая погода в городе, что ты там сделаешь и что возьмёшь поесть?</p>
+      <p>Собери свой маршрут. Какая погода на учебном табло, что ты там сделаешь и что возьмёшь поесть?</p>
       <div class="flight-picker" data-flight>
         <label>Куда летишь?
           <select data-destination lang="en">
-            <option data-weather="cold and snowy" data-climate="snowy">Rovaniemi</option>
-            <option data-weather="snowy" data-climate="snowy">Aomori</option>
-            <option data-weather="summer" data-climate="warm">Sydney</option>
+            <option data-weather="cold and snowy" data-climate="snowy">Oslo</option>
+            <option data-weather="cool and sunny" data-climate="mild">Tokyo</option>
+            <option data-weather="hot and sunny" data-climate="warm">Sydney</option>
             <option data-weather="warm" data-climate="warm">Dubai</option>
           </select>
         </label>
@@ -299,7 +260,7 @@
             <option data-climate="snowy">build a snowman</option>
             <option data-climate="snowy">have a snowball fight</option>
             <option data-climate="snowy">go skiing</option>
-            <option data-climate="warm" hidden disabled>go to the beach</option>
+            <option data-climate="mild" hidden disabled>go for a walk</option><option data-climate="mild" hidden disabled>take photos</option><option data-climate="warm" hidden disabled>go to the beach</option>
             <option data-climate="warm" hidden disabled>go for a walk</option>
             <option data-climate="warm" hidden disabled>take photos</option>
           </select>
@@ -310,7 +271,7 @@
           </select>
         </label>
         <div class="ticket" lang="en" aria-label="Фразы для разговора">
-          <p>I want to fly to <strong data-line="destination">Rovaniemi</strong>.</p>
+          <p>I want to fly to <strong data-line="destination">Oslo</strong>.</p>
           <p>In January, it’s <strong data-line="weather">cold and snowy</strong> there.</p>
           <p>I want to <strong data-line="action">go sledding</strong>.</p>
           <p>At the café, I’d like <strong data-line="food">hot chocolate</strong>.</p>
@@ -321,5 +282,32 @@
   </main>
 
   <footer class="wrap footer"><a href="module3/">← К урокам Spotlight 5</a></footer>
+<script>
+(() => {
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const feedback=(r,msg,state='info')=>{const el=$('.feedback',r);el.dataset.state=state;el.textContent=msg;};
+const spell=$('#snow-spelling'), words=[['snow','снег'],['boots','ботинки / сапоги'],['gloves','перчатки'],['scarf','шарф'],['winter','зима'],['snowflake','снежинка']];
+let round=0,letters=[],selected=-1,solved=false,drag=-1;
+const tiles=$('[data-spell-tiles]',spell),next=$('[data-spell-next]',spell),check=$('[data-spell-check]',spell);
+function drawLetters(focus=-1){tiles.replaceChildren(...letters.map((letter,i)=>{const b=document.createElement('button');b.type='button';b.textContent=letter;b.lang='en';b.draggable=!solved;b.disabled=solved;b.setAttribute('aria-pressed',String(selected===i));b.setAttribute('aria-label',letter+', позиция '+(i+1));b.addEventListener('click',()=>{if(selected<0){selected=i;drawLetters(i);}else{[letters[selected],letters[i]]=[letters[i],letters[selected]];selected=-1;drawLetters(i);feedback(spell,'');}});b.addEventListener('dragstart',e=>{drag=i;e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move';b.classList.add('snow-drag');});b.addEventListener('dragover',e=>e.preventDefault());b.addEventListener('drop',e=>{e.preventDefault();if(drag>=0&&drag!==i){const [x]=letters.splice(drag,1);letters.splice(i,0,x);selected=-1;drawLetters();feedback(spell,'');}drag=-1;});b.addEventListener('dragend',()=>{drag=-1;b.classList.remove('snow-drag');});return b;}));if(focus>=0)tiles.children[focus]?.focus();}
+function startWord(){selected=-1;drag=-1;solved=false;const [word,clue]=words[round];letters=shuffle([...word]);if(letters.join('')===word)letters.push(letters.shift());$('[data-spell-clue]',spell).textContent=clue;$('[data-spell-count]',spell).textContent=(round+1)+' / '+words.length;check.disabled=false;next.disabled=true;feedback(spell,'');drawLetters();}
+check.addEventListener('click',()=>{if(solved)return;if(letters.join('')!==words[round][0]){feedback(spell,'Почти! Проверь порядок букв.','retry');return;}solved=true;selected=-1;drawLetters();check.disabled=true;next.disabled=round===words.length-1;feedback(spell,round===words.length-1?'Все 6 слов собраны! Flight ready!':'Верно! '+words[round][0]+' — переходи дальше.','correct');});
+next.addEventListener('click',()=>{if(solved&&round<words.length-1){round++;startWord();}});$('[data-spell-reset]',spell).addEventListener('click',()=>{round=0;startWord();});startWord();
+const memory=$('#snow-memory'),grid=$('[data-memory-grid]',memory),pairs=[['icy','скользкий'],['a snowflake','снежинка'],['boots','ботинки'],['go sledding','кататься на санках'],['build a snowman','слепить снеговика'],['gloves','перчатки']];
+let opened=[],matched=0,timer=null,locked=false;
+function memoryStart(){clearTimeout(timer);opened=[];matched=0;locked=false;$('[data-memory-score]',memory).textContent='0 / 6';feedback(memory,'');grid.replaceChildren(...shuffle(pairs.flatMap((p,id)=>p.map((label,j)=>({id,label,lang:j?'ru':'en'})))).map((card,i)=>{const b=document.createElement('button');b.type='button';b.textContent='❄';b.setAttribute('aria-label','Закрытая карточка '+(i+1));b.addEventListener('click',()=>{if(locked||b.dataset.open==='true'||b.disabled)return;b.dataset.open='true';b.textContent=card.label;b.lang=card.lang;b.setAttribute('aria-label',card.label);opened.push({b,card,i});if(opened.length<2)return;const [a,c]=opened;if(a.card.id===c.card.id){for(const x of opened){x.b.dataset.matched='true';x.b.disabled=true;}opened=[];matched++;$('[data-memory-score]',memory).textContent=matched+' / 6';feedback(memory,matched===6?'Все пары найдены! Excellent!':'Пара найдена!','correct');}else{locked=true;feedback(memory,'Запомни эти карточки и попробуй снова.','retry');timer=setTimeout(()=>{for(const x of opened){delete x.b.dataset.open;x.b.textContent='❄';x.b.lang='ru';x.b.setAttribute('aria-label','Закрытая карточка '+(x.i+1));}opened=[];locked=false;},950);}});return b;}));}
+$('[data-memory-reset]',memory).addEventListener('click',memoryStart);memoryStart();
+const order=$('#snow-order'),events=['Dan sees snow.','Dan builds Captain Snow.','The brothers go to the airport.','Dan orders hot chocolate.','Dan finds water in the cup.'];let chosen=[];
+const list=$('[data-order-list]',order),options=$('[data-order-options]',order);
+function orderRender(){list.replaceChildren(...chosen.map(i=>{const li=document.createElement('li');li.textContent=events[i];return li;}));for(const b of options.children)b.disabled=chosen.includes(Number(b.dataset.index));feedback(order,'');}
+function orderStart(){chosen=[];options.replaceChildren(...shuffle(events.map((_,i)=>i)).map(i=>{const b=document.createElement('button');b.type='button';b.dataset.index=i;b.textContent=events[i];b.addEventListener('click',()=>{if(!chosen.includes(i)){chosen.push(i);orderRender();}});return b;}));orderRender();}
+$('[data-order-undo]',order).addEventListener('click',()=>{chosen.pop();orderRender();});$('[data-order-reset]',order).addEventListener('click',orderStart);$('[data-order-check]',order).addEventListener('click',()=>{if(chosen.length!==events.length){feedback(order,'Выбери все пять событий.','retry');return;}const ok=chosen.every((v,i)=>v===i);feedback(order,ok?'Верно! История восстановлена.':'Проверь, что случилось сначала, а что — в самом конце.',ok?'correct':'retry');});orderStart();
+const ticket=$('#snow-ticket'),inputs=[...ticket.querySelectorAll('input')];const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/^(a|an|the)\s+/,'');
+$('[data-ticket-check]',ticket).addEventListener('click',()=>{let n=0;for(const x of inputs){const ok=norm(x.value)===x.dataset.answer;x.dataset.state=ok?'correct':'retry';if(ok)n++;}feedback(ticket,n===inputs.length?'Boarding card complete!':'Верно: '+n+' из 3. Найди недостающие данные в истории.',n===inputs.length?'correct':'retry');});
+for(const x of inputs)x.addEventListener('input',()=>{delete x.dataset.state;feedback(ticket,'');});$('[data-ticket-reset]',ticket).addEventListener('click',()=>{for(const x of inputs){x.value='';delete x.dataset.state;}feedback(ticket,'');});
+})();
+</script>
 </body>
 </html>
